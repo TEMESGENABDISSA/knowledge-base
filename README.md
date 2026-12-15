@@ -1,8 +1,38 @@
-# Knowledge Base Development 
+# Backend Development Bootcamp
 
-A multi-week backend development project focused on building a Knowledge Base system using PostgreSQL, Python, Django, database design, and backend development concepts.
+## Overview
 
-This repository contains the projects and practical exercises completed throughout the bootcamp. Each week has its own directory to keep the work organized.
+Welcome to my Backend Development Bootcamp repository.
+
+This repository documents my practical learning journey in backend development, from database fundamentals to building backend applications and APIs.
+
+Each week focuses on specific concepts, technologies, and practical assignments. Projects are organized into separate directories to keep the work structured and easy to follow.
+
+## Learning Objectives
+
+Throughout this bootcamp, I aim to:
+
+- Develop strong backend programming skills.
+- Understand relational database design and management.
+- Build backend applications using Python and Django.
+- Work with databases through SQL and ORMs.
+- Understand API development and backend architecture.
+- Apply software development best practices.
+- Use Git and GitHub for version control and collaboration.
+
+## Technologies
+
+The bootcamp introduces and applies technologies such as:
+
+- Python
+- PostgreSQL
+- SQL
+- Django
+- Django REST Framework
+- Git and GitHub
+- REST APIs
+
+Technologies will be added as the bootcamp progresses.
 
 ## Repository Structure
 
@@ -10,192 +40,68 @@ This repository contains the projects and practical exercises completed througho
 knowledge-base/
 │
 ├── README.md
-├── .gitignore
 │
 ├── week-1-knowledge-base/
-│   ├── database/
-│   │   ├── schema.sql
-│   │   ├── seed.sql
-│   │   ├── queries.sql
-│   │   └── indexes.sql
-│   ├── docs/
-│   │   └── erd.png
-│   ├── scripts/
-│   │   └── connect_db.py
-│   ├── .env.example
-│   └── requirements.txt
+│   └── README.md
 │
 ├── week-2-django-knowledge-base/
-│   ├── config/
-│   ├── documents/
-│   ├── static/
-│   ├── templates/
-│   ├── manage.py
-│   ├── .env.example
-│   └── requirements.txt
+│   └── README.md
 │
-├── week-3-...
+├── week-3-.../
+│   └── README.md
 │
-└── week-4-...
+└── week-4-.../
+    └── README.md
 ```
 
-## Weekly Projects
+Each weekly directory contains its own source code, configuration files, assignments, and documentation.
+
+## Weekly Progress
 
 ### Week 1 — Knowledge Base Database
 
-**Focus:** PostgreSQL, relational database design, SQL, and Python database connectivity.
+**Focus:** Database fundamentals and relational database design.
 
-The first week focused on designing and implementing a PostgreSQL database for managing support documentation.
+**Status:** Completed
 
-**Features and concepts:**
-- User management.
-- Document management.
-- Category management.
-- Tag management.
-- Primary keys and foreign keys.
-- One-to-many and many-to-many relationships.
-- Database normalization (3NF).
-- SQL JOINs and aggregate queries.
-- Database indexing and performance analysis.
-- Python integration using Psycopg 3.
+[View Week 1 Documentation](week-1-knowledge-base/README.md)
 
-**Database tables:**
+### Week 2 — Django Core and Models
 
-| Table | Purpose |
-|---|---|
-| users | Stores user information. |
-| documents | Stores support documents. |
-| categories | Organizes documents into categories. |
-| tags | Stores reusable document tags. |
-| document_tags | Connects documents and tags. |
+**Focus:** Django fundamentals, PostgreSQL integration, and backend application development.
 
-**Entity Relationship Diagram (ERD)**
+**Status:** In Progress
 
-![Knowledge Base Entity Relationship Diagram](week-1-knowledge-base/docs/erd.png)
-
-**Technologies:** Python, PostgreSQL, SQL, Psycopg 3, python-dotenv.
-
-**Database name:** `knowledge_base_db`
-
-#### Week 1 Setup
-
-1. Create the PostgreSQL database:
-
-```sql
-CREATE DATABASE knowledge_base_db;
-```
-
-2. Open the Week 1 project directory:
-
-```powershell
-cd week-1-knowledge-base
-```
-
-3. Create and activate a virtual environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-4. Install dependencies:
-
-```powershell
-pip install -r requirements.txt
-```
-
-5. Create a `.env` file using `.env.example` as a template and configure your PostgreSQL credentials.
-
-6. Execute the SQL files in this order:
-
-```text
-database/schema.sql
-database/seed.sql
-```
-
-7. Run the Python application:
-
-```powershell
-python scripts/connect_db.py
-```
-
-#### Database Performance Analysis
-
-The project tested an index on the `user_id` column of the documents table.
-
-| Measurement | Before Index | After Index |
-|---|---:|---:|
-| Scan Type | Sequential Scan | Sequential Scan |
-| Execution Time | 0.036 ms | 0.052 ms |
-| Matching Rows | 4 | 4 |
-
-PostgreSQL continued using a sequential scan because the database contained only 20 documents. The index was created successfully, but it did not improve the measured execution time for this small dataset.
-
----
-
-### Week 2 — Django Core & Models
-
-**Focus:** Django project setup, PostgreSQL integration, Django applications, and database models.
-
-The second week focuses on developing the Knowledge Base backend using Django and its ORM.
-
-**Completed setup:**
-- Created a Django project named `config`.
-- Created a Django application named `documents`.
-- Configured PostgreSQL database connectivity.
-- Configured environment variables using `.env`.
-- Registered the documents application.
-- Created templates and static directories.
-- Added project dependencies to `requirements.txt`.
-- Configured `.gitignore` to exclude virtual environments and secrets.
-- Verified Django configuration and database connectivity.
-
-**Technologies:** Python, Django, PostgreSQL, Psycopg, python-dotenv.
-
-**Database name:** `knowledge_base_api_db`
-
-**Project entry point:** `manage.py`
-
-Further Django models, migrations, administration, data seeding, ORM queries, query optimization, and debugging tasks are part of the Week 2 development work.
-
----
+[View Week 2 Documentation](week-2-django-knowledge-base/README.md)
 
 ### Week 3 — Upcoming
 
-Project details and completed tasks will be documented here when Week 3 begins.
+Details will be added when the next phase begins.
 
 ### Week 4 — Upcoming
 
-Project details and completed tasks will be documented here when Week 4 begins.
-
----
-
-## Technologies Used Across the Bootcamp
-
-- **Python:** Backend development and database integration.
-- **PostgreSQL:** Relational database management.
-- **SQL:** Database creation, manipulation, and querying.
-- **Django:** Python web framework.
-- **Django ORM:** Database interaction through Python models.
-- **Psycopg 3:** PostgreSQL database adapter.
-- **Git and GitHub:** Version control and project management.
-- **Visual Studio Code:** Development environment.
-
-## Security
-
-- Never commit `.env` files or database passwords.
-- Use `.env.example` as a configuration template.
-- Keep virtual environments out of Git.
-- Do not publish private credentials or secret keys.
+Details will be added when the next phase begins.
 
 ## Repository Management
 
 All weekly projects are maintained in this single GitHub repository.
 
-Each week has its own directory, while this root README provides an overview of the complete bootcamp.
+- Each week has its own directory.
+- Each week has its own README documentation.
+- This root README provides the overall bootcamp overview.
+- Completed work is tracked using Git commits.
 
-**GitHub Repository:** https://github.com/TEMESGENABDISSA/knowledge-base
+## Security
+
+- Never commit `.env` files.
+- Never publish passwords, secret keys, or private credentials.
+- Use `.env.example` files as configuration templates.
+- Keep virtual environments out of version control.
+
+## Author
+
+GitHub: [TEMESGENABDISSA](https://github.com/TEMESGENABDISSA)
 
 ---
 
-*This repository documents the practical work, learning progress, and backend development projects completed throughout the bootcamp.*
+*This repository represents my ongoing journey of learning and practicing backend development.*
