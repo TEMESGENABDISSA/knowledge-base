@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.contrib.postgres.fields import ArrayField
 
 
 class Category(models.Model):
@@ -25,6 +26,13 @@ class Document(models.Model):
 
     # Flexible extra information stored as JSON.
     metadata = models.JSONField(default=dict, blank=True)
+
+    # Multiple text keywords stored in a PostgreSQL array.
+    keywords = ArrayField(
+        models.CharField(max_length=50),
+        default=list,
+        blank=True
+    )
 
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
