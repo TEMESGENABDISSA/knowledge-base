@@ -3,6 +3,7 @@ from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector
+from django.db.models.functions import Lower
 
 
 class Category(models.Model):
@@ -10,12 +11,28 @@ class Category(models.Model):
     description = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                Lower("name"),
+                name="category_name_ci_unique",
+            ),
+        ]
+
     def __str__(self):
         return self.name
 
 
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                Lower("name"),
+                name="tag_name_ci_unique",
+            ),
+        ]
 
     def __str__(self):
         return self.name
@@ -64,6 +81,12 @@ class Document(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(title="") & ~models.Q(body=""),
+                name="document_content_not_empty",
+            ),
+        ]
         indexes = [
             GinIndex(
                 SearchVector("title", weight="A", config="english")
