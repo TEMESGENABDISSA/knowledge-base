@@ -23,6 +23,9 @@ class Document(models.Model):
     slug = models.SlugField(max_length=220, unique=True)
     body = models.TextField()
 
+    # Flexible extra information stored as JSON.
+    metadata = models.JSONField(default=dict, blank=True)
+
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
