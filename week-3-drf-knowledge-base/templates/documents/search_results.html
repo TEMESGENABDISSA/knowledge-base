@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Documents</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.6;
+      }
+
+      input[type="search"] {
+        width: 70%;
+        padding: 10px;
+      }
+
+      button {
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+
+      .document {
+        border-bottom: 1px solid #ddd;
+        padding: 18px 0;
+      }
+
+      .preview {
+        color: #555;
+      }
+
+      .highlight {
+        font-weight: bold;
+        background-color: #fff2a8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Knowledge Base Search</h1>
+
+    <form method="get" action="{% url 'document_search' %}">
+      <input
+        type="search"
+        name="q"
+        placeholder="Search documents..."
+        value="{{ search_text }}"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    {% if search_text %}
+    <h2>Results for "{{ search_text }}"</h2>
+
+    {% if documents %}
+    <p>Search results (maximum 20):</p>
+
+    {% for document in documents %}
+    <article class="document">
+      <h3>{{ document.title }}</h3>
+
+      <p>Author: {{ document.author }}</p>
+
+      <p class="preview">
+        {{ document.headline|default:document.body|truncatewords:40 }}
+      </p>
+
+      <small> Relevance score: {{ document.rank|floatformat:3 }} </small>
+    </article>
+    {% endfor %} {% else %}
+    <p>No matching documents found.</p>
+    {% endif %} {% else %}
+    <p>Enter some words above to search the Knowledge Base.</p>
+    {% endif %}
+  </body>
+</html>

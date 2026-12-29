@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base Documents</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f9;
+        }
+
+        h1 {
+            color: #263238;
+        }
+
+        .document {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .document h2 {
+            color: #1565c0;
+        }
+
+        .tags {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Knowledge Base Documents</h1>
+
+    <p>Total displayed: {{ documents|length }}</p>
+
+    {% for document in documents %}
+
+        <div class="document">
+
+            <h2>{{ document.title }}</h2>
+
+            <p>
+                <strong>Author:</strong>
+                {{ document.author.username }}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                {{ document.category }}
+            </p>
+
+            <p class="tags">
+                <strong>Tags:</strong>
+
+                {% for tag in document.tags.all %}
+                    {{ tag.name }}
+                    {% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No tags
+                {% endfor %}
+            </p>
+
+            <p>
+                <strong>Published:</strong>
+                {{ document.is_published }}
+            </p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No documents found.</p>
+
+    {% endfor %}
+
+</body>
+</html>
