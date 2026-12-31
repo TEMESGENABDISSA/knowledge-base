@@ -1,4 +1,3 @@
-
 from django.shortcuts import render
 from django.contrib.postgres.search import (
     SearchHeadline,
@@ -6,12 +5,18 @@ from django.contrib.postgres.search import (
     SearchRank,
     SearchVector,
 )
+from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
-from .models import Document
+from .models import Document, Category, Tag
+from .serializers import (
+    DocumentSerializer,
+    CategorySerializer,
+    TagSerializer,
+)
 
 
 def document_list(request):
-    # Retrieve the first 10 documents without optimization
     documents = Document.objects.all()[:10]
 
     context = {
@@ -26,7 +31,6 @@ def document_list(request):
 
 
 def optimized_document_list(request):
-    # Retrieve documents and related data efficiently
     documents = (
         Document.objects
         .select_related("author", "category")
@@ -45,27 +49,22 @@ def optimized_document_list(request):
 
 
 def document_search(request):
-    # Get the search words from the URL.
     search_text = request.GET.get("q", "").strip()
 
-    # Start with an empty result list.
     documents = Document.objects.none()
 
     if search_text:
-        # Give title matches more importance than body matches.
         search_vector = (
             SearchVector("title", weight="A", config="english")
             + SearchVector("body", weight="B", config="english")
         )
 
-        # Interpret the user's input as a web-style search query.
         search_query = SearchQuery(
             search_text,
             search_type="websearch",
             config="english"
         )
 
-        # Search, calculate relevance, and create highlighted previews.
         documents = (
             Document.objects
             .select_related("author", "category")
@@ -94,3 +93,24 @@ def document_search(request):
         "documents/search_results.html",
         context
     )
+
+
+# TASK 4: CRUD API ENDPOINTS
+
+class DocumentViewSet(viewsets.ModelViewSet):
+    queryset = Document.objects.all().order_by("id")
+    serializer_class = DocumentSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
+
+
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all().order_by("id")
+    serializer_class = CategorySerializer
+
+
+class TagViewSet(viewsets.ModelViewSet):
+    queryset = Tag.objects.all().order_by("id")
+    serializer_class = TagSerializer

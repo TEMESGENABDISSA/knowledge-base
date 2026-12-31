@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
@@ -16,10 +15,8 @@ from documents.views import (
 
 
 urlpatterns = [
-    # Django admin
     path("admin/", admin.site.urls),
 
-    # Existing Week 2 pages
     path("documents/", document_list, name="document_list"),
 
     path(
@@ -34,7 +31,8 @@ urlpatterns = [
         name="document_search",
     ),
 
-    # API documentation
+    path("api/", include("documents.urls")),
+
     path(
         "api/schema/",
         SpectacularAPIView.as_view(),
