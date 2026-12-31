@@ -14,6 +14,7 @@ from .serializers import (
     CategorySerializer,
     TagSerializer,
 )
+from .filters import DocumentFilter
 
 
 def document_list(request):
@@ -97,10 +98,13 @@ def document_search(request):
 
 # TASK 4: CRUD API ENDPOINTS
 
+# TASK 5: DOCUMENT FILTERING
+
 class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all().order_by("id")
     serializer_class = DocumentSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filterset_class = DocumentFilter
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
