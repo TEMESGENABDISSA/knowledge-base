@@ -100,11 +100,15 @@ def document_search(request):
 
 # TASK 5: DOCUMENT FILTERING
 
+# TASK 6: SEARCH AND ORDERING
+
 class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all().order_by("id")
     serializer_class = DocumentSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
     filterset_class = DocumentFilter
+    search_fields = ["title", "body", "tags__name"]
+    ordering_fields = ["title", "created_at", "views"]
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
