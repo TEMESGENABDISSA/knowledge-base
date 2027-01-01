@@ -1,3 +1,4 @@
+
 from django.shortcuts import render
 from django.contrib.postgres.search import (
     SearchHeadline,
@@ -7,6 +8,7 @@ from django.contrib.postgres.search import (
 )
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from drf_spectacular.utils import extend_schema, extend_schema_view
 
 from .models import Document, Category, Tag
 from .serializers import (
@@ -102,6 +104,42 @@ def document_search(request):
 
 # TASK 6: SEARCH AND ORDERING
 
+# TASK 8: API DOCUMENTATION
+
+@extend_schema_view(
+    list=extend_schema(
+        summary="List documents",
+        description=(
+            "Returns a paginated list of knowledge base documents. "
+            "Supports filtering by category, publication status, "
+            "minimum views, and tag. Also supports searching and ordering."
+        ),
+    ),
+    create=extend_schema(
+        summary="Create a document",
+        description=(
+            "Creates a new knowledge base document. "
+            "Authentication is required. The authenticated user "
+            "automatically becomes the document author."
+        ),
+    ),
+    retrieve=extend_schema(
+        summary="Retrieve a document",
+        description="Returns the details of one document identified by its ID.",
+    ),
+    update=extend_schema(
+        summary="Replace a document",
+        description="Completely replaces an existing document. Authentication is required.",
+    ),
+    partial_update=extend_schema(
+        summary="Partially update a document",
+        description="Updates selected fields of an existing document. Authentication is required.",
+    ),
+    destroy=extend_schema(
+        summary="Delete a document",
+        description="Permanently deletes the selected document. Authentication is required.",
+    ),
+)
 class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all().order_by("id")
     serializer_class = DocumentSerializer
@@ -114,11 +152,63 @@ class DocumentViewSet(viewsets.ModelViewSet):
         serializer.save(author=self.request.user)
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="List categories",
+        description="Returns all document categories.",
+    ),
+    create=extend_schema(
+        summary="Create a category",
+        description="Creates a new category for organizing documents.",
+    ),
+    retrieve=extend_schema(
+        summary="Retrieve a category",
+        description="Returns one category identified by its ID.",
+    ),
+    update=extend_schema(
+        summary="Replace a category",
+        description="Completely replaces an existing category.",
+    ),
+    partial_update=extend_schema(
+        summary="Partially update a category",
+        description="Updates selected fields of an existing category.",
+    ),
+    destroy=extend_schema(
+        summary="Delete a category",
+        description="Deletes the selected category.",
+    ),
+)
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all().order_by("id")
     serializer_class = CategorySerializer
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="List tags",
+        description="Returns all tags available for documents.",
+    ),
+    create=extend_schema(
+        summary="Create a tag",
+        description="Creates a new tag that can be assigned to documents.",
+    ),
+    retrieve=extend_schema(
+        summary="Retrieve a tag",
+        description="Returns one tag identified by its ID.",
+    ),
+    update=extend_schema(
+        summary="Replace a tag",
+        description="Completely replaces an existing tag.",
+    ),
+    partial_update=extend_schema(
+        summary="Partially update a tag",
+        description="Updates selected fields of an existing tag.",
+    ),
+    destroy=extend_schema(
+        summary="Delete a tag",
+        description="Deletes the selected tag.",
+    ),
+)
 class TagViewSet(viewsets.ModelViewSet):
     queryset = Tag.objects.all().order_by("id")
     serializer_class = TagSerializer
